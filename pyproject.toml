@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redteam-eval"
+version = "0.1.0"
+description = "Unified red-teaming / adversarial evaluation suite wrapping HarmBench, JailbreakBench, and StrongREJECT behind one CLI and one report format."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Raphael Malikian", email = "rtmalikian@gmail.com" }]
+keywords = ["llm", "red-teaming", "adversarial-evaluation", "harmbench", "jailbreakbench", "strongreject", "ai-safety"]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+http = ["httpx>=0.24"]
+harmbench-cls = ["transformers>=4.38", "torch"]
+
+[project.scripts]
+redteam = "redteam_eval.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+redteam_eval = ["data/*.jsonl"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
